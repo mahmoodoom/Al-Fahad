@@ -19,7 +19,7 @@ body{font:400 var(--fs)/1.5 Inter,"IBM Plex Sans Arabic",system-ui,-apple-system
   padding:0 max(var(--pad),env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));max-width:1360px;margin:0 auto}
 .num,.en{font-family:Inter,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 0 14px}
-.brand{display:flex;align-items:center;gap:12px;direction:ltr}
+.brand{display:flex;align-items:center;gap:12px;direction:rtl}
 .brand img{width:30px;height:30px}
 .brand b{font-weight:500;font-size:15px;letter-spacing:.32em;text-transform:uppercase}
 .sync{font-size:12px;color:var(--mut);direction:ltr;text-align:left;letter-spacing:.02em}
@@ -55,7 +55,7 @@ th{font-size:11.5px;color:var(--mut);font-weight:500;letter-spacing:.06em;text-t
 td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 td.c{font-weight:600;white-space:nowrap;letter-spacing:.02em}
 .chip{display:inline-block;font-size:11.5px;color:var(--bad);margin:2px 0 0 10px;white-space:nowrap}
-.own{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--fg);border-radius:3px;padding:0 5px;margin-inline-start:8px;vertical-align:1px}
+.own{display:inline-block;width:18px;height:18px;margin-inline-start:8px;vertical-align:-3px}
 .more{font:inherit;font-size:13px;font-weight:500;margin-top:14px;border:0;border-radius:4px;background:var(--card);color:var(--fg);padding:9px 18px;cursor:pointer}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,4vw,56px)}
 .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -85,8 +85,8 @@ footer{margin-top:clamp(40px,6vw,72px);padding-top:16px;border-top:1px solid var
 #sheet .top a{color:var(--mut);font-size:13px;margin-inline-start:10px}
 #sheet .x{font:inherit;font-weight:500;font-size:13px;border:0;background:var(--card);color:var(--fg);border-radius:4px;padding:8px 16px;cursor:pointer}
 #msgs{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px var(--pad) calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;max-width:860px;width:100%;margin:0 auto}
-.b{max-width:min(80%,560px);padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word;align-self:flex-start;background:var(--card)}
-.b.o{align-self:flex-end;background:var(--on);color:var(--onfg)}
+.b{max-width:min(80%,560px);padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word;align-self:flex-end;background:var(--card)}
+.b.o{align-self:flex-start;background:var(--on);color:var(--onfg)}
 .b .m{display:block;font-size:11px;opacity:.6;margin-top:3px;direction:ltr;text-align:left}
 .b img,.b video{display:block;max-width:100%;max-height:min(50vh,380px);border-radius:10px;margin-bottom:4px}
 .b audio{display:block;width:260px;max-width:100%;margin-bottom:4px}
@@ -150,11 +150,12 @@ function render(){
      return tile(KIND[k],dur(c.median_sec),`خلال دقيقة: ${c.within60_pct}% · بدون سؤال: ${c.no_question_pct}% · ${c.n} مرة`,ok?'ok':'bad',c.within60_pct)}).join('')}
   </div>${(D.click_recent||[]).length?`<table style="margin-top:10px"><tr><th>الآخر</th><th>مين</th><th>الوقت</th><th class="hide">رسائل</th><th class="hide">أسئلة</th></tr>${D.click_recent.slice(0,6).map(r=>`<tr><td>${KIND[r.kind]||r.kind} <span class="mut num">${esc(String(r.ref).startsWith('entry')?'':r.ref)}</span></td><td>${esc(r.who||'')}</td><td class="num ${r.sec>60?'neg':''}">${dur(r.sec)}</td><td class="num hide">${r.msgs}</td><td class="num hide">${r.q}</td></tr>`).join('')}</table>`:''}</section>`;
 
-  const cars=lot.cars||[], shown=showAll?cars:cars.slice(0,12);
+  const afn=c=>{const m=String(c.code||'').match(/^AF(\d+)$/i);return m?+m[1]:1e9};
+  const cars=(lot.cars||[]).slice().sort((a,b)=>afn(a)-afn(b)), shown=showAll?cars:cars.slice(0,12);
   h+=`<section><h2>السيارات في المعرض <small class="num">${n0(lot.ours)} لنا · ${n0(lot.customers)} زبائن · ${n0(lot.value)} OMR</small></h2>
    ${lot.missing?`<p class="mut" style="font-size:13px;margin:-4px 0 8px"><span class="neg num">${lot.missing}</span> ناقصها بيانات</p>`:''}
    <div class="scroll"><table><tr><th>الكود</th><th>السيارة</th><th>أيام</th><th>السعر</th><th class="hide">طلبات 7 أيام</th></tr>
-   ${shown.map(c=>`<tr><td class="c">${esc(c.code||'—')}</td><td>${esc(c.car)}${c.own==='ours'?'<span class="own">لنا</span>':''}${(c.missing||[]).length?'<br>'+c.missing.map(m=>`<span class="chip">${esc(m)}</span>`).join(''):''}</td><td class="num">${n0(c.days)}</td><td class="num">${n0(c.price)}</td><td class="num hide">${c.asks7||''}</td></tr>`).join('')}</table></div>
+   ${shown.map(c=>`<tr><td class="c">${esc(c.code||'—')}</td><td>${esc(c.car)}${c.own==='ours'?'<img class="own" src="/logo.png" alt="لنا" title="لنا">':''}${(c.missing||[]).length?'<br>'+c.missing.map(m=>`<span class="chip">${esc(m)}</span>`).join(''):''}</td><td class="num">${n0(c.days)}</td><td class="num">${n0(c.price)}</td><td class="num hide">${c.asks7||''}</td></tr>`).join('')}</table></div>
    ${cars.length>12?`<button class="more" id="more">${showAll?'أقل':'كل السيارات ('+cars.length+')'}</button>`:''}</section>`;
 
   const M=D.money||{}, acc=(M.accounts||[]).filter(a=>Number(a.balance)||a.last), ow=M.owed||[], rc=M.receivables||[];
