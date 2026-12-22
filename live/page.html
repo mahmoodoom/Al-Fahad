@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-v="__VERSION__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>Al Fahad Live</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* live.alfahadauto.com, Tesla-style (22-12-2026, Mahmood): calm, monochrome, big numbers, lots of space; red only when something needs you.
+   Scales from a phone to a Mac. Light/dark by the viewer's local time. No hover effects. Source: github.com/mahmoodoom/Al-Fahad */
+:root{--bg:#fff;--fg:#171a20;--mut:#5c5e62;--soft:#8e8e8e;--line:#eeeeee;--card:#f4f4f4;--bad:#e31937;--g:#171a20;--on:#171a20;--onfg:#fff;
+  --pad:clamp(16px,4vw,48px);--fs:clamp(14px,.35vw + 12.6px,16px)}
+html.dark{--bg:#000;--fg:#f4f4f4;--mut:#a2a3a5;--soft:#6b6b6b;--line:#1f1f1f;--card:#111214;--bad:#ff4d5e;--g:#f4f4f4;--on:#f4f4f4;--onfg:#000}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 var(--fs)/1.5 Inter,"IBM Plex Sans Arabic",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;
+  padding:0 max(var(--pad),env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));max-width:1360px;margin:0 auto}
+.num,.en{font-family:Inter,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 0 14px}
+.brand{display:flex;align-items:center;gap:12px;direction:ltr}
+.brand img{width:30px;height:30px}
+.brand b{font-weight:500;font-size:15px;letter-spacing:.32em;text-transform:uppercase}
+.sync{font-size:12px;color:var(--mut);direction:ltr;text-align:left;letter-spacing:.02em}
+.sync i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fg);margin-right:8px;vertical-align:2px}
+.sync.stale i{background:var(--bad)}
+.periods{display:inline-flex;gap:2px;margin:clamp(12px,3vw,28px) 0 4px;background:var(--card);border-radius:6px;padding:3px}
+.periods button{font:inherit;font-size:13px;font-weight:500;border:0;background:transparent;color:var(--mut);border-radius:4px;padding:7px clamp(10px,2.4vw,22px);cursor:pointer}
+.periods button.on{background:var(--bg);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+section{margin-top:clamp(28px,5vw,56px)}
+h2{font-weight:500;font-size:clamp(18px,1.2vw + 13px,26px);letter-spacing:-.01em;margin-bottom:clamp(10px,1.6vw,18px);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+h2 small{font-size:13px;color:var(--mut);font-weight:400;letter-spacing:0}
+.alert{background:var(--card);border-radius:8px;padding:clamp(14px,2.4vw,24px)}
+.alert h2{color:var(--bad)}
+.calm{color:var(--mut);font-size:14px;padding:4px 0}
+.calm::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fg);margin-inline-end:10px;vertical-align:2px}
+.wait{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.wait:first-of-type{border-top:0}
+.wait a{color:var(--fg);font-weight:500;text-decoration:none}
+.wait span{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.wait b{color:var(--bad);font-weight:500;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:clamp(8px,1.4vw,16px)}
+.tile{background:var(--card);border-radius:8px;padding:clamp(14px,2vw,24px)}
+.tile .k{font-size:12px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.tile .v{font-weight:300;font-size:clamp(30px,2.6vw + 18px,48px);line-height:1.1;margin-top:8px;letter-spacing:-.02em}
+.tile .s{font-size:12.5px;color:var(--mut);margin-top:6px}
+.tile.bad .v{color:var(--bad)}
+.tile .bar{height:2px;background:var(--line);margin-top:14px;overflow:hidden}
+.tile .bar i{display:block;height:100%;background:var(--fg)}
+.tile.bad .bar i{background:var(--bad)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11.5px;color:var(--mut);font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:8px;border-bottom:1px solid var(--fg)}
+td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.c{font-weight:600;white-space:nowrap;letter-spacing:.02em}
+.chip{display:inline-block;font-size:11.5px;color:var(--bad);margin:2px 0 0 10px;white-space:nowrap}
+.own{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--fg);border-radius:3px;padding:0 5px;margin-inline-start:8px;vertical-align:1px}
+.more{font:inherit;font-size:13px;font-weight:500;margin-top:14px;border:0;border-radius:4px;background:var(--card);color:var(--fg);padding:9px 18px;cursor:pointer}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,4vw,56px)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row b{font-weight:500}
+.row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.neg{color:var(--bad)}
+.mut{color:var(--mut)}
+svg.cols{width:100%;height:clamp(130px,16vw,190px);display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;vertical-align:0}
+#login{max-width:380px;margin:14vh auto 0;text-align:center}
+#login h2{justify-content:center;font-size:28px;font-weight:500}
+#login p{color:var(--mut);margin:14px 0 26px;line-height:1.7}
+#login input{font:300 32px Inter,sans-serif;letter-spacing:10px;text-align:center;width:100%;padding:14px;border:0;border-bottom:1px solid var(--fg);background:transparent;color:var(--fg);direction:ltr;outline:0}
+#login button{font:inherit;font-weight:500;font-size:14px;width:100%;margin-top:22px;padding:14px;border:0;border-radius:4px;background:var(--on);color:var(--onfg);cursor:pointer;letter-spacing:.04em}
+#login .err{color:var(--bad);font-size:14px;min-height:20px;margin-top:12px}
+footer{margin-top:clamp(40px,6vw,72px);padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--soft);direction:ltr;text-align:center;letter-spacing:.04em}
+.chat{display:flex;gap:14px;align-items:baseline;width:100%;font:inherit;font-size:14px;text-align:right;background:none;border:0;border-top:1px solid var(--line);color:var(--fg);padding:13px 0;cursor:pointer}
+.chat:first-of-type{border-top:0}
+.chat .p{font-weight:500;white-space:nowrap}
+.chat .t{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.chat .a{color:var(--soft);font-size:12px;white-space:nowrap}
+#sheet{position:fixed;inset:0;background:var(--bg);z-index:9;display:none;flex-direction:column}
+#sheet.on{display:flex}
+#sheet .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) var(--pad) 12px;border-bottom:1px solid var(--line)}
+#sheet .top b{font-size:16px;font-weight:500}
+#sheet .top a{color:var(--mut);font-size:13px;margin-inline-start:10px}
+#sheet .x{font:inherit;font-weight:500;font-size:13px;border:0;background:var(--card);color:var(--fg);border-radius:4px;padding:8px 16px;cursor:pointer}
+#msgs{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px var(--pad) calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;max-width:860px;width:100%;margin:0 auto}
+.b{max-width:min(80%,560px);padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word;align-self:flex-start;background:var(--card)}
+.b.o{align-self:flex-end;background:var(--on);color:var(--onfg)}
+.b .m{display:block;font-size:11px;opacity:.6;margin-top:3px;direction:ltr;text-align:left}
+.b img,.b video{display:block;max-width:100%;max-height:min(50vh,380px);border-radius:10px;margin-bottom:4px}
+.b audio{display:block;width:260px;max-width:100%;margin-bottom:4px}
+.b a.f{color:inherit;font-weight:600}
+.day{align-self:center;font-size:11.5px;color:var(--soft);letter-spacing:.04em;margin:10px 0 2px}
+@media(max-width:560px){td.hide,th.hide{display:none}.brand b{letter-spacing:.24em}.sync{font-size:11px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><img src="/logo.png" alt=""><b>Live</b></div>
+ <div class="sync" id="sync"><i></i>Connecting…</div>
+</header>
+<main id="app"></main>
+<div id="sheet"><div class="top"><div><b class="num" id="sh-p"></b> <a id="sh-wa" target="_blank" rel="noopener">واتساب</a></div><button class="x" id="sh-x">إغلاق</button></div><div id="msgs"></div></div>
+<footer>© 2027, Al Fahad Auto</footer>
+<script>
+(function(){
+{const L=document.querySelector('.brand img').src;['icon','apple-touch-icon'].forEach(r=>{const l=document.createElement('link');l.rel=r;l.href=L;document.head.appendChild(l)})}
+const theme=()=>{const h=new Date().getHours();document.documentElement.classList.toggle('dark',h>=18||h<6)};theme();setInterval(theme,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)theme()});
+const $=s=>document.querySelector(s), app=$('#app');
+let CHATS=[], showChats=false, openP=null, D=null, P=localStorage.getItem('p')||'week', showAll=false, lastOk=0;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n0=v=>v==null?'—':Number(v).toLocaleString('en-US',{maximumFractionDigits:0});
+const n3=v=>v==null?'—':Number(v).toLocaleString('en-US',{maximumFractionDigits:3});
+const dur=s=>s==null?'—':(s<60?s+'s':s<3600?Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s':Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m');
+const mins=m=>m<60?m+' د':m<1440?Math.floor(m/60)+' س':Math.floor(m/1440)+' يوم';
+const ago=t=>{if(!t)return '—';const s=Math.max(0,Math.round((Date.now()-new Date(t))/1000));return s<60?s+'s ago':s<3600?Math.floor(s/60)+'m ago':s<86400?Math.floor(s/3600)+'h ago':Math.floor(s/86400)+'d ago'};
+const PN={week:'هذا الأسبوع',month:'هذا الشهر',year:'هذه السنة'};
+const KIND={add_car:'إضافة سيارة',sale:'عقد بيع',receipt:'سند قبض',expense:'مصروف'};
+const tile=(k,v,s,cls,pct)=>`<div class="tile ${cls||''}"><div class="k">${k}</div><div class="v num">${v}</div>${s?`<div class="s">${s}</div>`:''}${pct!=null?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,pct))}%"></i></div>`:''}</div>`;
+
+function login(msg){
+  app.innerHTML=`<div id="login"><h2 style="justify-content:center">دخول الملاك</h2>
+   <p>أرسل <b>رمز الدخول</b> لجوناثان على واتساب الشركة، واكتب الرمز هنا.</p>
+   <form method="post" action="/login"><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" required>
+   <button>دخول</button></form><div class="err">${esc(msg||'')}</div></div>`;
+  $('#sync').innerHTML='<i></i>Locked';
+}
+
+function render(){
+  if(!D)return;
+  const w=(D.whatsapp||{})[P]||{}, ck=(D.clicks||{})[P]||{}, sp=((D.sales||{}).periods||{})[P]||{}, lot=D.lot||{};
+  let h=`<div class="periods">${['week','month','year'].map(k=>`<button data-p="${k}" class="${k===P?'on':''}">${PN[k]}</button>`).join('')}</div>`;
+
+  const W=D.waiting||[];
+  h+= W.length ? `<section class="alert"><h2>عملاء ينتظرون رد <small class="num">${W.length}</small></h2>${W.map(x=>`<div class="wait"><a class="num" href="#" data-chat="${esc(x.phone)}">${esc(x.phone)}</a><span>${esc(x.text)}</span><b>${mins(x.min)}</b></div>`).join('')}</section>`
+             : `<section class="calm">كل العملاء انرد عليهم.</section>`;
+
+  const w5=w.within5_pct;
+  h+=`<section><h2>واتساب <small>العملاء · ${PN[P]}</small></h2><div class="tiles">
+   ${tile('أول رد (الوسيط)',dur(w.median_sec),'شخص من التطبيق: '+dur(w.human_median_sec),'')}
+   ${tile('انرد خلال 5 دقائق',(w5==null?'—':w5+'%'),'الهدف 100%',w5!=null&&w5<80?'bad':'ok',w5)}
+   ${tile('محادثات',n0(w.turns),'انرد على '+n0(w.answered),'')}
+   ${tile('عملاء',n0(w.people),'جدد: '+n0(w.new_people),'')}
+  </div></section>`;
+
+  h+=`<section><h2>نقرة وحدة، دقيقة وحدة <small>من أول رسالة لين النتيجة · جوناثان يرد خلال ${dur(D.jonathan_median_sec)}</small></h2><div class="tiles">
+   ${Object.keys(KIND).map(k=>{const c=ck[k]; if(!c) return tile(KIND[k],'—','ما فيه مرات '+PN[P],''); const ok=c.median_sec!=null&&c.median_sec<=60;
+     return tile(KIND[k],dur(c.median_sec),`خلال دقيقة: ${c.within60_pct}% · بدون سؤال: ${c.no_question_pct}% · ${c.n} مرة`,ok?'ok':'bad',c.within60_pct)}).join('')}
+  </div>${(D.click_recent||[]).length?`<table style="margin-top:10px"><tr><th>الآخر</th><th>مين</th><th>الوقت</th><th class="hide">رسائل</th><th class="hide">أسئلة</th></tr>${D.click_recent.slice(0,6).map(r=>`<tr><td>${KIND[r.kind]||r.kind} <span class="mut num">${esc(String(r.ref).startsWith('entry')?'':r.ref)}</span></td><td>${esc(r.who||'')}</td><td class="num ${r.sec>60?'neg':''}">${dur(r.sec)}</td><td class="num hide">${r.msgs}</td><td class="num hide">${r.q}</td></tr>`).join('')}</table>`:''}</section>`;
+
+  const cars=lot.cars||[], shown=showAll?cars:cars.slice(0,12);
+  h+=`<section><h2>السيارات في المعرض <small class="num">${n0(lot.ours)} لنا · ${n0(lot.customers)} زبائن · ${n0(lot.value)} OMR</small></h2>
+   ${lot.missing?`<p class="mut" style="font-size:13px;margin:-4px 0 8px"><span class="neg num">${lot.missing}</span> ناقصها بيانات</p>`:''}
+   <div class="scroll"><table><tr><th>الكود</th><th>السيارة</th><th>أيام</th><th>السعر</th><th class="hide">طلبات 7 أيام</th></tr>
+   ${shown.map(c=>`<tr><td class="c">${esc(c.code||'—')}</td><td>${esc(c.car)}${c.own==='ours'?'<span class="own">لنا</span>':''}${(c.missing||[]).length?'<br>'+c.missing.map(m=>`<span class="chip">${esc(m)}</span>`).join(''):''}</td><td class="num">${n0(c.days)}</td><td class="num">${n0(c.price)}</td><td class="num hide">${c.asks7||''}</td></tr>`).join('')}</table></div>
+   ${cars.length>12?`<button class="more" id="more">${showAll?'أقل':'كل السيارات ('+cars.length+')'}</button>`:''}</section>`;
+
+  const M=D.money||{}, acc=(M.accounts||[]).filter(a=>Number(a.balance)||a.last), ow=M.owed||[], rc=M.receivables||[];
+  const owBy={}; ow.forEach(o=>{owBy[o.paid_by]=(owBy[o.paid_by]||0)+Number(o.amount||0)});
+  const WHO={ahmed:'أحمد',salim:'سالم',cash:'الكاش'};
+  const S=D.sales||{};
+  h+=`<section class="two"><div><h2>الفلوس</h2>
+    ${acc.map(a=>`<div class="row"><span>${/Saving/i.test(a.name)?'حساب التوفير':/Flex|Current/i.test(a.name)?'الحساب الجاري':esc(a.name)} <span class="mut num">${a.last||''}</span></span><b class="num">${n3(a.balance)}</b></div>`).join('')}
+    <div class="row"><span>لأحمد وسالم (معلق)</span><b class="num">${Object.keys(owBy).length?Object.entries(owBy).map(([k,v])=>(WHO[k]||k)+' '+n3(v)).join(' · '):'0'}</b></div>
+    <div class="row"><span>لنا عند الناس <span class="mut num">${rc.length}</span></span><b class="num">${n3(rc.reduce((s,r)=>s+Number(r.owed||0),0))}</b></div>
+    ${rc.slice(0,4).map(r=>`<div class="row mut"><span>${esc(r.name)}</span><span class="num">${n3(r.owed)}</span></div>`).join('')}
+    <p class="mut" style="font-size:12px;margin-top:6px">الأرصدة حسب آخر كشف بنك دخل.</p>
+   </div><div><h2>المبيعات والربح <small>${PN[P]}</small></h2>
+    <div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr))">${tile('سيارات انباعت',n0(sp.n),'','')}${tile('المبيعات',n0(sp.revenue),'OMR','')}${tile('الربح الإجمالي',n0(sp.gp),sp.gp_missing?sp.gp_missing+' بدون تكلفة':'OMR',sp.gp<0?'bad':'')}</div>
+    ${(S.recent||[]).map(r=>`<div class="row"><span><b class="num">${esc(r.code||'')}</b> ${esc(r.car)} <span class="mut num">${r.d}</span></span><span class="num ${r.gp<0?'neg':''}">${r.gp==null?'<span class="mut">تكلفة ناقصة</span>':n0(r.gp)}</span></div>`).join('')}
+   </div></section>`;
+
+  const C=D.customers||[], mx=Math.max(1,...C.map(d=>Math.max(d.msgs,d.new,d.asks)));
+  const bw=100/Math.max(1,C.length);
+  const bars=C.map((d,i)=>{const x=i*bw, H=v=>v/mx*120;return `<rect x="${x+bw*.12}%" y="${130-H(d.msgs)}" width="${bw*.25}%" height="${H(d.msgs)}" fill="var(--fg)"/><rect x="${x+bw*.4}%" y="${130-H(d.new)}" width="${bw*.25}%" height="${H(d.new)}" fill="var(--mut)"/><rect x="${x+bw*.68}%" y="${130-H(d.asks)}" width="${bw*.2}%" height="${H(d.asks)}" fill="var(--soft)"/><text x="${x+bw/2}%" y="146" text-anchor="middle" font-size="10" fill="var(--mut)">${String(d.d).slice(8)}</text>`}).join('');
+  h+=`<section><h2>العملاء <small>آخر 14 يوم</small></h2><svg class="cols" dir="ltr">${bars}</svg>
+   <div class="legend"><span><i style="background:var(--fg)"></i>رسائل</span><span><i style="background:var(--mut)"></i>أرقام جديدة</span><span><i style="background:var(--soft)"></i>مسح QR / كود</span></div>
+   ${(D.top_asked||[]).length?`<div style="margin-top:10px">${D.top_asked.map(t=>`<div class="row"><span><b class="num">${esc(t.code)}</b> ${esc(t.car)}</span><span class="num">${t.asks7}</span></div>`).join('')}</div>`:''}</section>`;
+
+  const CH=CHATS||[];
+  if(CH.length) h+=`<section><h2>المحادثات <small>آخر العملاء</small></h2>${CH.slice(0,showChats?60:8).map(c=>`<button class="chat" data-chat="${esc(c.p)}"><span class="p num">${esc(c.p)}</span><span class="t">${c.o?'أنت: ':''}${esc(c.t||'')}</span><span class="a">${ago(c.at)}</span></button>`).join('')}
+   ${CH.length>8?`<button class="more" id="morechats">${showChats?'أقل':'كل المحادثات ('+CH.length+')'}</button>`:''}</section>`;
+
+  h+=`<section><h2>آخر المصاريف</h2>${(D.expenses||[]).map(e=>`<div class="row"><span><span class="mut num">${e.d||''}</span> ${esc(e.cat||'')}${e.code?' · <b class="num">'+esc(e.code)+'</b>':''} <span class="mut">${esc(e.note||'')}</span></span><b class="num">${n3(e.amount)}</b></div>`).join('')}</section>`;
+
+  app.innerHTML=h;
+  app.querySelectorAll('.periods button').forEach(b=>b.onclick=()=>{P=b.dataset.p;localStorage.setItem('p',P);render()});
+  const mo=$('#more'); if(mo) mo.onclick=()=>{showAll=!showAll;render()};
+  const mc=$('#morechats'); if(mc) mc.onclick=()=>{showChats=!showChats;render()};
+  app.querySelectorAll('[data-chat]').forEach(e=>e.onclick=ev=>{ev.preventDefault();openChat(e.dataset.chat)});
+}
+
+function tick(){
+  const s=$('#sync'); if(!D||!lastOk) return;
+  const age=Math.round((Date.now()-lastOk)/1000);
+  s.className='sync'+(age>90?' stale':'');
+  s.innerHTML=`<i></i>Synced ${age<5?'now':age+'s ago'} · last message ${ago((D.sync||{}).chat)}`;
+}
+
+async function load(){
+  try{
+    const r=await fetch('/data',{cache:'no-store',credentials:'same-origin'});
+    if(r.status===401){D=null;const e=new URLSearchParams(location.search).get('e');return login(e==='2'?'محاولات كثيرة. جرب بعد 15 دقيقة.':e?'الرمز غير صحيح أو انتهى. اطلب رمز جديد.':'')}
+    if(!r.ok) throw 0;
+    D=await r.json(); lastOk=Date.now(); render(); tick();
+  }catch(e){ if(!D) $('#sync').innerHTML='<i></i>Offline, retrying'; }
+}
+async function loadChats(){try{const r=await fetch('/api/chats',{cache:'no-store',credentials:'same-origin'});if(r.ok){CHATS=await r.json();render()}}catch(e){}}
+const WHEN=t=>new Date(t).toLocaleString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false});
+const DAY=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function bubble(m){
+  const src=m.m?'/api/media?id='+m.m:'', mt=String(m.mt||'');
+  let media='';
+  if(src){ if(/^image\//.test(mt)) media=`<a href="${src}" target="_blank" rel="noopener"><img src="${src}" loading="lazy" alt=""></a>`;
+    else if(/^audio\//.test(mt)) media=`<audio controls preload="none" src="${src}"></audio>`;
+    else if(/^video\//.test(mt)) media=`<video controls preload="none" src="${src}"></video>`;
+    else media=`<a class="f" href="${src}" target="_blank" rel="noopener">${/pdf/.test(mt)?'PDF':'ملف'}: فتح</a><br>`; }
+  let t=String(m.t||''); if(src) t=t.replace(/^\[(photo|voice note|video|document|file)\]\s*/,'');
+  return `<div class="b ${m.o?'o':''}">${media}${esc(t)}<span class="m">${WHEN(m.at)}${m.o&&m.by&&m.by!=='app'?' · '+esc(m.by):''}</span></div>`;
+}
+async function openChat(p){
+  openP=p; $('#sh-p').textContent=p; $('#sh-wa').href='https://wa.me/'+String(p).replace(/\D/g,'');
+  $('#sheet').classList.add('on'); document.body.style.overflow='hidden';
+  $('#msgs').innerHTML='<p class="mut">…</p>'; await loadChat(true);
+}
+async function loadChat(first){
+  if(!openP) return;
+  try{const r=await fetch('/api/chat?p='+encodeURIComponent(openP),{cache:'no-store',credentials:'same-origin'}); if(!r.ok) return;
+    const c=await r.json(), box=$('#msgs'), atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<80;
+    let last='', h=''; (c.msgs||[]).forEach(m=>{const d=DAY(m.at); if(d!==last){h+=`<div class="day">${d}</div>`;last=d} h+=bubble(m)});
+    if(box.dataset.h!==h){box.dataset.h=h; box.innerHTML=h||'<p class="mut">ما فيه رسائل.</p>'; if(first||atEnd) box.scrollTop=box.scrollHeight;}
+  }catch(e){}
+}
+$('#sh-x').onclick=()=>{openP=null;$('#sheet').classList.remove('on');document.body.style.overflow='';$('#msgs').dataset.h=''};
+// the page updates itself: data every 10 s, at once when the tab comes back, and a new version of the page reloads by itself
+async function checkVersion(){try{const r=await fetch('/',{cache:'no-store'}); if(r.ok){const t=await r.text(); const m=t.match(/data-v="(\d+)"/), mine=document.documentElement.getAttribute('data-v'); if(m&&mine&&m[1]!==mine) location.reload();}}catch(e){}}
+const all=()=>{load();loadChats();loadChat(false)};
+all(); setInterval(()=>{if(!document.hidden)all()},10000); setInterval(tick,1000); setInterval(checkVersion,120000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){all();checkVersion()}});
+window.addEventListener('focus',all); window.addEventListener('online',all);
+})();
+</script>
+</body>
+</html>
+
