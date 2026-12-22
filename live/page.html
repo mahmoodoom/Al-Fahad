@@ -16,7 +16,7 @@ html.dark{--bg:#000;--fg:#f4f4f4;--mut:#a2a3a5;--soft:#6b6b6b;--line:#1f1f1f;--c
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{font:400 var(--fs)/1.5 Inter,"IBM Plex Sans Arabic",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;
-  padding:0 max(var(--pad),env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));max-width:1360px;margin:0 auto}
+  padding:0 max(var(--pad),env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));max-width:none;margin:0}
 .num,.en{font-family:Inter,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 0 14px}
 .brand{display:flex;align-items:center;gap:12px;direction:rtl}
@@ -28,7 +28,17 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 .periods{display:inline-flex;gap:2px;margin:clamp(12px,3vw,28px) 0 4px;background:var(--card);border-radius:6px;padding:3px}
 .periods button{font:inherit;font-size:13px;font-weight:500;border:0;background:transparent;color:var(--mut);border-radius:4px;padding:7px clamp(10px,2.4vw,22px);cursor:pointer}
 .periods button.on{background:var(--bg);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-section{margin-top:clamp(28px,5vw,56px)}
+section{margin-top:clamp(26px,3.4vw,44px)}
+.cols{display:flex;flex-direction:column}
+.main,aside{display:contents}
+aside>section:first-child{order:-1}
+@media(min-width:1100px){
+ .cols{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,28vw,460px);gap:0 clamp(28px,3vw,56px);align-items:start}
+ .main,aside{display:block}
+ aside{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:thin}
+ aside .wait,aside .chat{padding:9px 0}
+ aside .alert{padding:18px}
+}
 h2{font-weight:500;font-size:clamp(18px,1.2vw + 13px,26px);letter-spacing:-.01em;margin-bottom:clamp(10px,1.6vw,18px);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
 h2 small{font-size:13px;color:var(--mut);font-weight:400;letter-spacing:0}
 .alert{background:var(--card);border-radius:8px;padding:clamp(14px,2.4vw,24px)}
@@ -43,7 +53,7 @@ h2 small{font-size:13px;color:var(--mut);font-weight:400;letter-spacing:0}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:clamp(8px,1.4vw,16px)}
 .tile{background:var(--card);border-radius:8px;padding:clamp(14px,2vw,24px)}
 .tile .k{font-size:12px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
-.tile .v{font-weight:300;font-size:clamp(30px,2.6vw + 18px,48px);line-height:1.1;margin-top:8px;letter-spacing:-.02em}
+.tile .v{font-weight:300;font-size:clamp(26px,1.5vw + 16px,44px);white-space:nowrap;line-height:1.1;margin-top:8px;letter-spacing:-.02em}
 .tile .s{font-size:12.5px;color:var(--mut);margin-top:6px}
 .tile.bad .v{color:var(--bad)}
 .tile .bar{height:2px;background:var(--line);margin-top:14px;overflow:hidden}
@@ -134,10 +144,12 @@ function render(){
   let h=`<div class="periods">${['week','month','year'].map(k=>`<button data-p="${k}" class="${k===P?'on':''}">${PN[k]}</button>`).join('')}</div>`;
 
   const W=D.waiting||[];
-  h+= W.length ? `<section class="alert"><h2>عملاء ينتظرون رد <small class="num">${W.length}</small></h2>${W.map(x=>`<div class="wait"><a class="num" href="#" data-chat="${esc(x.phone)}">${esc(x.phone)}</a><span>${esc(x.text)}</span><b>${mins(x.min)}</b></div>`).join('')}</section>`
+  let side='';
+  side+= W.length ? `<section class="alert"><h2>عملاء ينتظرون رد <small class="num">${W.length}</small></h2>${W.map(x=>`<div class="wait"><a class="num" href="#" data-chat="${esc(x.phone)}">${esc(x.phone)}</a><span>${esc(x.text)}</span><b>${mins(x.min)}</b></div>`).join('')}</section>`
              : `<section class="calm">كل العملاء انرد عليهم.</section>`;
 
   const w5=w.within5_pct;
+  h+=`<div class="cols"><div class="main">`;
   h+=`<section><h2>واتساب <small>العملاء · ${PN[P]}</small></h2><div class="tiles">
    ${tile('أول رد (الوسيط)',dur(w.median_sec),'شخص من التطبيق: '+dur(w.human_median_sec),'')}
    ${tile('انرد خلال 5 دقائق',(w5==null?'—':w5+'%'),'الهدف 100%',w5!=null&&w5<80?'bad':'ok',w5)}
@@ -181,11 +193,13 @@ function render(){
    ${(D.top_asked||[]).length?`<div style="margin-top:10px">${D.top_asked.map(t=>`<div class="row"><span><b class="num">${esc(t.code)}</b> ${esc(t.car)}</span><span class="num">${t.asks7}</span></div>`).join('')}</div>`:''}</section>`;
 
   const CH=CHATS||[];
+  h+=`</div><aside>`+side;
   if(CH.length) h+=`<section><h2>المحادثات <small>آخر العملاء</small></h2>${CH.slice(0,showChats?60:8).map(c=>`<button class="chat" data-chat="${esc(c.p)}"><span class="p num">${esc(c.p)}</span><span class="t">${c.o?'أنت: ':''}${esc(c.t||'')}</span><span class="a">${ago(c.at)}</span></button>`).join('')}
    ${CH.length>8?`<button class="more" id="morechats">${showChats?'أقل':'كل المحادثات ('+CH.length+')'}</button>`:''}</section>`;
 
   h+=`<section><h2>آخر المصاريف</h2>${(D.expenses||[]).map(e=>`<div class="row"><span><span class="mut num">${e.d||''}</span> ${esc(e.cat||'')}${e.code?' · <b class="num">'+esc(e.code)+'</b>':''} <span class="mut">${esc(e.note||'')}</span></span><b class="num">${n3(e.amount)}</b></div>`).join('')}</section>`;
 
+  h+=`</aside></div>`;
   app.innerHTML=h;
   app.querySelectorAll('.periods button').forEach(b=>b.onclick=()=>{P=b.dataset.p;localStorage.setItem('p',P);render()});
   const mo=$('#more'); if(mo) mo.onclick=()=>{showAll=!showAll;render()};
