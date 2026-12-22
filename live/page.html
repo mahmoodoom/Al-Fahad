@@ -235,7 +235,7 @@ async function loadChat(first){
 }
 $('#sh-x').onclick=()=>{openP=null;$('#sheet').classList.remove('on');document.body.style.overflow='';$('#msgs').dataset.h=''};
 // the page updates itself: data every 10 s, at once when the tab comes back, and a new version of the page reloads by itself
-async function checkVersion(){try{const r=await fetch('/',{cache:'no-store'}); if(r.ok){const t=await r.text(); const m=t.match(/data-v="(\d+)"/), mine=document.documentElement.getAttribute('data-v'); if(m&&mine&&m[1]!==mine) location.reload();}}catch(e){}}
+async function checkVersion(){try{const r=await fetch('/',{cache:'no-store'}); if(r.ok){const t=await r.text(); const m=t.match(/data-v="([0-9a-f]+)"/), mine=document.documentElement.getAttribute('data-v'); if(m&&mine&&m[1]!==mine) location.reload();}}catch(e){}}
 const all=()=>{load();loadChats();loadChat(false)};
 all(); setInterval(()=>{if(!document.hidden)all()},10000); setInterval(tick,1000); setInterval(checkVersion,120000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){all();checkVersion()}});
