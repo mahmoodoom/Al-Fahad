@@ -6,120 +6,156 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <title>Al Fahad Live</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* live.alfahadauto.com, Tesla-style (22-12-2026, Mahmood): calm, monochrome, big numbers, lots of space; red only when something needs you.
-   Scales from a phone to a Mac. Light/dark by the viewer's local time. No hover effects. Source: github.com/mahmoodoom/Al-Fahad */
-:root{--bg:#fff;--fg:#171a20;--mut:#5c5e62;--soft:#8e8e8e;--line:#eeeeee;--card:#f4f4f4;--bad:#e31937;--g:#171a20;--on:#171a20;--onfg:#fff;
-  --pad:clamp(16px,4vw,48px);--fs:clamp(14px,.35vw + 12.6px,16px)}
-html.dark{--bg:#000;--fg:#f4f4f4;--mut:#a2a3a5;--soft:#6b6b6b;--line:#1f1f1f;--card:#111214;--bad:#ff4d5e;--g:#f4f4f4;--on:#f4f4f4;--onfg:#000}
+/* live.alfahadauto.com, second design (26-12-2026, Mahmood): the type, spacing and layout learned from tesla.com.
+   One subject per screen, one big title, 14px text, 48px side margins, 64px between blocks, 4px corners, thin lines, grey panel for the numbers.
+   Red only when something needs you. Light/dark by the viewer's local time. No hover effects. */
+:root{--bg:#fff;--fg:#171a20;--txt:#393c41;--mut:#5c5e62;--line:#d0d1d2;--soft:#eeeeee;--panel:#f4f4f4;--card:#fff;--bad:#c8102e;
+  --pad:48px;--bar:56px}
+html.dark{--bg:#000;--fg:#f4f4f4;--txt:#d0d1d2;--mut:#a2a3a5;--line:#3a3b3e;--soft:#232427;--panel:#141518;--card:#000;--bad:#ff6b78}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{font:400 var(--fs)/1.5 Inter,"IBM Plex Sans Arabic",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;
-  padding:0 max(var(--pad),env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));max-width:none;margin:0}
-.num,.en{font-family:Inter,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 0 14px}
-.brand{display:flex;align-items:center;gap:12px;direction:rtl}
-.brand img{width:30px;height:30px}
-.brand b{font-weight:500;font-size:15px;letter-spacing:.32em;text-transform:uppercase}
-.sync{font-size:12px;color:var(--mut);direction:ltr;text-align:left;letter-spacing:.02em}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{font:400 14px/20px Inter,"IBM Plex Sans Arabic",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.num{font-family:Inter,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:calc(var(--bar) + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--pad) 0}
+.brand{display:flex;align-items:center;gap:12px;color:var(--fg)}
+.brand img{width:28px;height:27px}
+.brand b{font-weight:500;font-size:14px;letter-spacing:.3em;direction:ltr}
+nav{display:flex;gap:4px}
+nav button{height:32px;padding:0 16px;border-radius:4px;font-weight:500;color:var(--fg);white-space:nowrap}
+nav button.on{background:var(--panel)}
+nav i{font-style:normal;color:var(--bad);margin-right:6px}
+.sync{font-size:12px;color:var(--mut);direction:ltr;text-align:left;white-space:nowrap}
 .sync i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fg);margin-right:8px;vertical-align:2px}
 .sync.stale i{background:var(--bad)}
-.periods{display:inline-flex;gap:2px;margin:clamp(12px,3vw,28px) 0 4px;background:var(--card);border-radius:6px;padding:3px}
-.periods button{font:inherit;font-size:13px;font-weight:500;border:0;background:transparent;color:var(--mut);border-radius:4px;padding:7px clamp(10px,2.4vw,22px);cursor:pointer}
-.periods button.on{background:var(--bg);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-section{margin-top:clamp(26px,3.4vw,44px)}
-.cols{display:flex;flex-direction:column}
-.main,aside{display:contents}
-aside>section:first-child{order:-1}
-@media(min-width:1100px){
- .cols{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,28vw,460px);gap:0 clamp(28px,3vw,56px);align-items:start}
- .main,aside{display:block}
- aside{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:thin}
- aside .wait,aside .chat{padding:9px 0}
- aside .alert{padding:18px}
-}
-h2{font-weight:500;font-size:clamp(18px,1.2vw + 13px,26px);letter-spacing:-.01em;margin-bottom:clamp(10px,1.6vw,18px);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
-h2 small{font-size:13px;color:var(--mut);font-weight:400;letter-spacing:0}
-.alert{background:var(--card);border-radius:8px;padding:clamp(14px,2.4vw,24px)}
-.alert h2{color:var(--bad)}
-.calm{color:var(--mut);font-size:14px;padding:4px 0}
-.calm::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fg);margin-inline-end:10px;vertical-align:2px}
-.wait{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
-.wait:first-of-type{border-top:0}
-.wait a{color:var(--fg);font-weight:500;text-decoration:none}
-.wait span{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.wait b{color:var(--bad);font-weight:500;white-space:nowrap}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:clamp(8px,1.4vw,16px)}
-.tile{background:var(--card);border-radius:8px;padding:clamp(14px,2vw,24px)}
-.tile .k{font-size:12px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
-.tile .v{font-weight:300;font-size:clamp(26px,1.5vw + 16px,44px);white-space:nowrap;line-height:1.1;margin-top:8px;letter-spacing:-.02em}
-.tile .s{font-size:12.5px;color:var(--mut);margin-top:6px}
-.tile.bad .v{color:var(--bad)}
-.tile .bar{height:2px;background:var(--line);margin-top:14px;overflow:hidden}
-.tile .bar i{display:block;height:100%;background:var(--fg)}
-.tile.bad .bar i{background:var(--bad)}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{font-size:11.5px;color:var(--mut);font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:8px;border-bottom:1px solid var(--fg)}
-td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-td.c{font-weight:600;white-space:nowrap;letter-spacing:.02em}
-.chip{display:inline-block;font-size:11.5px;color:var(--bad);margin:2px 0 0 10px;white-space:nowrap}
-.own{display:inline-block;width:18px;height:18px;margin-inline-start:8px;vertical-align:-3px}
-.more{font:inherit;font-size:13px;font-weight:500;margin-top:14px;border:0;border-radius:4px;background:var(--card);color:var(--fg);padding:9px 18px;cursor:pointer}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,4vw,56px)}
-.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
-.row b{font-weight:500}
-.row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.neg{color:var(--bad)}
+main{padding:64px max(var(--pad),env(safe-area-inset-right)) 96px max(var(--pad),env(safe-area-inset-left));max-width:1536px;margin:0 auto;min-height:calc(100vh - 160px)}
+h1{font-weight:500;font-size:40px;line-height:48px;letter-spacing:-.01em;color:var(--fg)}
+h1+p{margin-top:8px;color:var(--mut)}
+h2{font-weight:500;font-size:17px;line-height:24px;color:var(--fg);margin-bottom:16px}
+h2 small{font-size:14px;font-weight:400;color:var(--mut);margin-right:8px}
+section{margin-top:64px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 408px;gap:64px;align-items:start;margin-top:40px}
+.split>div>section:first-child,.panel section:first-child{margin-top:0}
+.panel{background:var(--panel);border-radius:8px;padding:24px}
+.panel section{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.panel section:first-of-type{border-top:0;padding-top:0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:24px}
+.tabs button{height:40px;border-bottom:1px solid var(--line);color:var(--mut);font-weight:500}
+.tabs button.on{color:var(--fg);border-bottom:2px solid var(--fg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:24px}
+.panel .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat b{display:block;text-align:right;font-weight:500;font-size:24px;line-height:32px;color:var(--fg);white-space:nowrap;letter-spacing:-.01em}
+.stat b u{text-decoration:none;font-size:14px;margin-left:3px;letter-spacing:0}
+.stat>span{display:block}
+.stat small{display:block;font-size:12px;line-height:18px;color:var(--mut)}
+.stat.bad b{color:var(--bad)}
+.row{display:flex;justify-content:space-between;gap:16px;width:100%;padding:13px 0;border-bottom:1px solid var(--soft);text-align:start}
+.panel .row{border-color:var(--line)}
+.row:last-child{border-bottom:0}
+.row>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row b{font-weight:500;color:var(--fg);white-space:nowrap}
+.row .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}
+.row .a{white-space:nowrap;color:var(--mut)}
+.big .row{padding:16px 0}
+.neg,.row b.neg,.row .a.neg{color:var(--bad)}
 .mut{color:var(--mut)}
-svg.cols{width:100%;height:clamp(130px,16vw,190px);display:block}
-.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--mut);margin-top:8px}
-.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;vertical-align:0}
-#login{max-width:380px;margin:14vh auto 0;text-align:center}
-#login h2{justify-content:center;font-size:28px;font-weight:500}
-#login p{color:var(--mut);margin:14px 0 26px;line-height:1.7}
-#login input{font:300 32px Inter,sans-serif;letter-spacing:10px;text-align:center;width:100%;padding:14px;border:0;border-bottom:1px solid var(--fg);background:transparent;color:var(--fg);direction:ltr;outline:0}
-#login button{font:inherit;font-weight:500;font-size:14px;width:100%;margin-top:22px;padding:14px;border:0;border-radius:4px;background:var(--on);color:var(--onfg);cursor:pointer;letter-spacing:.04em}
-#login .err{color:var(--bad);font-size:14px;min-height:20px;margin-top:12px}
-footer{margin-top:clamp(40px,6vw,72px);padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--soft);direction:ltr;text-align:center;letter-spacing:.04em}
-.chat{display:flex;gap:14px;align-items:baseline;width:100%;font:inherit;font-size:14px;text-align:right;background:none;border:0;border-top:1px solid var(--line);color:var(--fg);padding:13px 0;cursor:pointer}
-.chat:first-of-type{border-top:0}
-.chat .p{font-weight:500;white-space:nowrap}
-.chat .t{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.chat .a{color:var(--soft);font-size:12px;white-space:nowrap}
+.note{font-size:12px;line-height:18px;color:var(--mut);margin-top:12px}
+.btn{height:40px;padding:0 24px;border-radius:4px;background:var(--panel);color:var(--fg);font-weight:500;margin-top:16px}
+.btn.go{background:var(--fg);color:var(--bg)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+select{height:40px;padding:0 12px;border:0;border-radius:4px;background:var(--panel);color:var(--fg);font-weight:500}
+.inv{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start;margin-top:40px}
+fieldset{border:0;margin-bottom:40px}
+legend{font-weight:500;font-size:17px;line-height:24px;color:var(--fg);margin-bottom:12px}
+fieldset label{display:flex;align-items:center;gap:12px;min-height:34px;cursor:pointer}
+fieldset label span{margin-right:auto;color:var(--mut)}
+input[type=radio],input[type=checkbox]{width:16px;height:16px;accent-color:var(--fg);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(264px,1fr));gap:24px}
+.car{border:1px solid var(--line);border-radius:4px;padding:24px;display:flex;flex-direction:column;min-height:196px}
+.car .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.car .code{font-weight:500;font-size:14px;color:var(--fg);background:var(--panel);border-radius:4px;padding:6px 12px}
+.car .top img{width:20px;height:19px}
+.car h3{font-weight:500;font-size:17px;line-height:24px;color:var(--fg);direction:ltr;text-align:right}
+.car .pr{font-weight:500;color:var(--fg);margin-top:4px}
+.car .ft{margin-top:auto;padding-top:16px;font-size:12px;line-height:18px;color:var(--mut)}
+#fbtn{display:none}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-weight:400;font-size:12px;color:var(--mut);text-align:right;padding:8px 0 8px 16px;border-bottom:1px solid var(--line)}
+td{padding:13px 0 13px 16px;border-bottom:1px solid var(--soft)}
+svg.bars{width:100%;height:176px;display:block}
+.key{display:flex;flex-wrap:wrap;gap:24px;font-size:12px;color:var(--mut);margin-top:12px}
+.key i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:8px}
+.list{max-width:920px;margin-top:40px}
+#login{max-width:360px;margin:8vh auto 0}
+#login p{margin:8px 0 40px}
+#login label{display:block;font-weight:500;color:var(--fg);margin-bottom:8px}
+#login input{width:100%;height:48px;border:0;border-radius:4px;background:var(--panel);color:var(--fg);font:500 20px Inter,sans-serif;letter-spacing:8px;text-align:center;direction:ltr}
+#login .btn{width:100%}
+#login .err{color:var(--bad);min-height:20px;margin-top:12px}
+footer{padding:24px var(--pad) calc(24px + env(safe-area-inset-bottom));font-size:12px;color:var(--mut);direction:ltr;text-align:center}
 #sheet{position:fixed;inset:0;background:var(--bg);z-index:9;display:none;flex-direction:column}
 #sheet.on{display:flex}
-#sheet .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) var(--pad) 12px;border-bottom:1px solid var(--line)}
-#sheet .top b{font-size:16px;font-weight:500}
-#sheet .top a{color:var(--mut);font-size:13px;margin-inline-start:10px}
-#sheet .x{font:inherit;font-weight:500;font-size:13px;border:0;background:var(--card);color:var(--fg);border-radius:4px;padding:8px 16px;cursor:pointer}
-#msgs{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px var(--pad) calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;max-width:860px;width:100%;margin:0 auto}
-.b{max-width:min(80%,560px);padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word;align-self:flex-end;background:var(--card)}
-.b.o{align-self:flex-start;background:var(--on);color:var(--onfg)}
-.b .m{display:block;font-size:11px;opacity:.6;margin-top:3px;direction:ltr;text-align:left}
-.b img,.b video{display:block;max-width:100%;max-height:min(50vh,380px);border-radius:10px;margin-bottom:4px}
+#sheet .top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:calc(12px + env(safe-area-inset-top)) var(--pad) 12px;border-bottom:1px solid var(--soft)}
+#sheet .top b{font-size:17px;font-weight:500;color:var(--fg)}
+#sheet .top div:last-child{display:flex;gap:12px}
+#sheet .btn{margin:0;display:inline-flex;align-items:center;text-decoration:none}
+#msgs{flex:1;overflow-y:auto;padding:24px var(--pad) calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;max-width:920px;width:100%;margin:0 auto}
+.b{max-width:min(80%,560px);padding:10px 14px;border-radius:8px;white-space:pre-wrap;word-wrap:break-word;align-self:flex-end;background:var(--panel);color:var(--fg)}
+.b.o{align-self:flex-start;background:var(--fg);color:var(--bg)}
+.b .m{display:block;font-size:11px;line-height:16px;opacity:.75;margin-top:4px;direction:ltr;text-align:left}
+.b img,.b video{display:block;max-width:100%;max-height:min(50vh,380px);border-radius:4px;margin-bottom:4px}
 .b audio{display:block;width:260px;max-width:100%;margin-bottom:4px}
-.b a.f{color:inherit;font-weight:600}
-.day{align-self:center;font-size:11.5px;color:var(--soft);letter-spacing:.04em;margin:10px 0 2px}
-@media(max-width:560px){td.hide,th.hide{display:none}.brand b{letter-spacing:.24em}.sync{font-size:11px}}
+.b a.f{color:inherit;font-weight:500}
+.day{align-self:center;font-size:12px;color:var(--mut);margin:16px 0 4px}
+@media(max-width:1099px){.split{grid-template-columns:minmax(0,1fr);gap:48px}.inv{grid-template-columns:200px minmax(0,1fr);gap:32px}}
+@media(max-width:760px){
+ :root{--pad:24px}
+ header{grid-template-columns:auto 1fr}
+ nav{position:fixed;inset:auto 0 0 0;z-index:6;background:var(--bg);border-top:1px solid var(--soft);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:4px}
+ #out nav{display:none}
+ nav button{flex:1;height:44px;padding:0}
+ .sync{font-size:11px}
+ main{padding-top:32px;padding-bottom:64px}
+ h1{font-size:32px;line-height:40px}
+ section{margin-top:48px}
+ .split,.list{margin-top:24px}
+ .inv{display:block;margin-top:24px}
+ #fbtn{display:block;margin:0}
+ .filters{display:none;padding-top:8px}.filters.on{display:block}
+ fieldset{margin-bottom:24px}
+ fieldset label{min-height:44px}
+ .cards{grid-template-columns:minmax(0,1fr);gap:16px}
+ .car{min-height:0;padding:16px}.car .top{margin-bottom:12px}.car .ft{padding-top:8px}
+ .hide{display:none}
+ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header>
- <div class="brand"><img src="/logo.png" alt=""><b>Live</b></div>
+ <div class="brand"><img src="/logo.png" alt="الفهد"><b>LIVE</b></div>
+ <nav id="nav" aria-label="الأقسام"></nav>
  <div class="sync" id="sync"><i></i>Connecting…</div>
 </header>
 <main id="app"></main>
-<div id="sheet"><div class="top"><div><b class="num" id="sh-p"></b> <a id="sh-wa" target="_blank" rel="noopener">واتساب</a></div><button class="x" id="sh-x">إغلاق</button></div><div id="msgs"></div></div>
+<div id="sheet" role="dialog" aria-label="المحادثة"><div class="top"><b class="num" id="sh-p"></b><div><a class="btn" id="sh-wa" target="_blank" rel="noopener">واتساب</a><button class="btn go" id="sh-x">إغلاق</button></div></div><div id="msgs"></div></div>
 <footer>© 2027, Al Fahad Auto</footer>
 <script>
 (function(){
 {const L=document.querySelector('.brand img').src;['icon','apple-touch-icon'].forEach(r=>{const l=document.createElement('link');l.rel=r;l.href=L;document.head.appendChild(l)})}
 const theme=()=>{const h=new Date().getHours();document.documentElement.classList.toggle('dark',h>=18||h<6)};theme();setInterval(theme,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)theme()});
 const $=s=>document.querySelector(s), app=$('#app');
-let CHATS=[], showChats=false, openP=null, D=null, P=localStorage.getItem('p')||'week', showAll=false, lastOk=0;
+const TABS={today:'اليوم',cars:'السيارات',chats:'المحادثات',money:'الفلوس'};
+let CHATS=[], openP=null, D=null, P='week', lastOk=0, T=TABS[location.hash.slice(1)]?location.hash.slice(1):'today', allWait=false, OWN='all', MISS={}, SORT='code', FO=false, last='';
+try{P=localStorage.getItem('p')||'week'}catch(e){}
+// what was tapped; not sent anywhere yet: the server side (who and when) waits for approval
+const tap=()=>{};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const n0=v=>v==null?'—':Number(v).toLocaleString('en-US',{maximumFractionDigits:0});
 const n3=v=>v==null?'—':Number(v).toLocaleString('en-US',{maximumFractionDigits:3});
@@ -128,90 +164,101 @@ const mins=m=>m<60?m+' د':m<1440?Math.floor(m/60)+' س':Math.floor(m/1440)+' ي
 const ago=t=>{if(!t)return '—';const s=Math.max(0,Math.round((Date.now()-new Date(t))/1000));return s<60?s+'s ago':s<3600?Math.floor(s/60)+'m ago':s<86400?Math.floor(s/3600)+'h ago':Math.floor(s/86400)+'d ago'};
 const PN={week:'هذا الأسبوع',month:'هذا الشهر',year:'هذه السنة'};
 const KIND={add_car:'إضافة سيارة',sale:'عقد بيع',receipt:'سند قبض',expense:'مصروف'};
-const tile=(k,v,s,cls,pct)=>`<div class="tile ${cls||''}"><div class="k">${k}</div><div class="v num">${v}</div>${s?`<div class="s">${s}</div>`:''}${pct!=null?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,pct))}%"></i></div>`:''}</div>`;
+const say=t=>String(t||'').replace(/^\[voice note\]/,'رسالة صوتية').replace(/^\[photo\]/,'صورة').replace(/^\[video\]/,'فيديو').replace(/^\[(document|file)\]/,'ملف').replace(/^\[PDF\]/,'PDF').replace(/^\[contact card\]/,'جهة اتصال').replace(/^\[unsupported\]/,'رسالة ما تنعرض هنا');
+const CAT={'Vehicle Running':'تشغيل السيارات','Repair/Parts':'قطع وتصليح','General & Admin':'مصاريف عامة','Utilities':'كهرباء وماء','Marketing':'تسويق','Donations':'تبرعات','Leasehold Improvement':'تجهيز المعرض','Vehicle Prep':'تجهيز السيارة','Shipping & Clearance':'شحن وتخليص','Salaries':'رواتب','Travel':'سفر','Insurance':'تأمين','Car Purchase':'شراء سيارة','Bank Charges':'رسوم بنك','Fines':'مخالفات'};
+const stat=(v,u,k,s,bad)=>`<div class="stat ${bad?'bad':''}"><b class="num">${v}${u?`<u>${u}</u>`:''}</b><span>${k}</span>${s?`<small>${s}</small>`:''}</div>`;
+const tabs=()=>`<div class="tabs">${['week','month','year'].map(k=>`<button data-p="${k}" class="${k===P?'on':''}" aria-pressed="${k===P}">${PN[k]}</button>`).join('')}</div>`;
+const waitT=n=>n===1?'عميل واحد ينتظر رد':n===2?'عميلين ينتظرون رد':n+(n<11?' عملاء ينتظرون رد':' عميل ينتظرون رد');
 
 function login(msg){
-  app.innerHTML=`<div id="login"><h2 style="justify-content:center">دخول الملاك</h2>
-   <p>أرسل <b>رمز الدخول</b> لجوناثان على واتساب الشركة، واكتب الرمز هنا.</p>
-   <form method="post" action="/login"><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" required>
-   <button>دخول</button></form><div class="err">${esc(msg||'')}</div></div>`;
+  last=''; $('#nav').innerHTML='';
+  app.innerHTML=`<div id="login"><h1>دخول الملاك</h1><p>أرسل <b>رمز الدخول</b> لجوناثان على واتساب الشركة، واكتب الرمز هنا.</p>
+   <form method="post" action="/login"><label for="code">الرمز</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+   <button class="btn go">دخول</button></form><div class="err" role="alert">${esc(msg||'')}</div></div>`;
   $('#sync').innerHTML='<i></i>Locked';
 }
 
+function today(){
+  const w=(D.whatsapp||{})[P]||{}, ck=(D.clicks||{})[P]||{}, W=D.waiting||[], w5=w.within5_pct;
+  let h=W.length?`<h1>${waitT(W.length)}</h1><p>اضغط على العميل وتفتح محادثته.</p>`:`<h1>كل العملاء انرد عليهم</h1><p>ما فيه أحد ينتظر.</p>`;
+  h+=`<div class="split"><div>`;
+  if(W.length) h+=`<section class="big">${(allWait?W:W.slice(0,6)).map(x=>`<button class="row" data-chat="${esc(x.phone)}"><b class="num">${esc(x.phone)}</b><span class="t">${esc(say(x.text))}</span><span class="a neg">${mins(x.min)}</span></button>`).join('')}${W.length>6?`<button class="btn" data-act="wait">${allWait?'أقل':'الكل ('+W.length+')'}</button>`:''}</section>`;
+  const C=D.customers||[], mx=Math.max(1,...C.map(d=>Math.max(d.msgs,d.new,d.asks))), bw=100/Math.max(1,C.length);
+  h+=`<section><h2>العملاء<small>آخر 14 يوم</small></h2><svg class="bars" dir="ltr" role="img" aria-label="رسائل العملاء والأرقام الجديدة ومسح الكود، آخر 14 يوم">${C.map((d,i)=>{const x=i*bw,H=v=>v/mx*144,r=(v,o,wd,c)=>`<rect x="${x+bw*o}%" y="${150-H(v)}" width="${bw*wd}%" height="${H(v)}" fill="var(--${c})"/>`;return r(d.msgs,.1,.26,'fg')+r(d.new,.39,.26,'mut')+r(d.asks,.68,.2,'line')+`<text x="${x+bw/2}%" y="170" text-anchor="middle" font-size="11" fill="var(--mut)">${String(d.d).slice(8)}</text>`}).join('')}</svg>
+   <div class="key"><span><i style="background:var(--fg)"></i>رسائل</span><span><i style="background:var(--mut)"></i>أرقام جديدة</span><span><i style="background:var(--line)"></i>مسح QR أو كود</span></div></section>`;
+  if((D.top_asked||[]).length) h+=`<section><h2>أكثر سيارات انسأل عنها<small>7 أيام</small></h2>${D.top_asked.map(t=>`<div class="row"><b class="num">${esc(t.code)}</b><span class="t" style="color:inherit">${esc(t.car)}</span><b class="num">${t.asks7}</b></div>`).join('')}</section>`;
+  if((D.click_recent||[]).length) h+=`<section><h2>آخر الطلبات من جوناثان</h2><div class="scroll"><table><tr><th>الطلب</th><th>مين</th><th>الوقت</th><th class="hide">رسائل</th><th class="hide">أسئلة</th></tr>${D.click_recent.slice(0,6).map(r=>`<tr><td>${KIND[r.kind]||esc(r.kind)} <span class="mut num">${esc(String(r.ref).startsWith('entry')?'':r.ref)}</span></td><td>${esc(r.who||'')}</td><td class="${r.sec>60?'neg':''}"><span class="num">${dur(r.sec)}</span></td><td class="hide"><span class="num">${r.msgs}</span></td><td class="hide"><span class="num">${r.q}</span></td></tr>`).join('')}</table></div></section>`;
+  h+=`</div><div class="panel">${tabs()}<section><h2>الرد على العملاء</h2><div class="stats">
+    ${stat(dur(w.median_sec),'','أول رد','من شخص: '+dur(w.human_median_sec))}
+    ${stat(w5==null?'—':w5,w5==null?'':'%','خلال 5 دقائق','الهدف 100%',w5!=null&&w5<80)}
+    ${stat(n0(w.turns),'','محادثات','انرد على '+n0(w.answered))}
+    ${stat(n0(w.people),'','عملاء','جدد '+n0(w.new_people))}</div></section>
+   <section><h2>نقرة وحدة، دقيقة وحدة</h2><div class="stats">
+    ${Object.keys(KIND).map(k=>{const c=ck[k];return c?stat(dur(c.median_sec),'',KIND[k],`${c.n} مرة، ${c.no_question_pct}% بدون سؤال`,c.median_sec>60):stat('—','',KIND[k],'ما فيه مرات')}).join('')}</div>
+    <p class="note">من أول رسالة لين النتيجة. جوناثان يرد خلال <span class="num">${dur(D.jonathan_median_sec)}</span>.</p></section></div></div>`;
+  return h;
+}
+
+function cars(){
+  const lot=D.lot||{}, all=lot.cars||[], afn=c=>{const m=String(c.code||'').match(/^AF(\d+)$/i);return m?+m[1]:1e9};
+  const cnt={}; all.forEach(c=>(c.missing||[]).forEach(m=>cnt[m]=(cnt[m]||0)+1));
+  const ms=Object.keys(MISS).filter(m=>MISS[m]&&cnt[m]);
+  const list=all.filter(c=>(OWN==='all'||(OWN==='ours')===(c.own==='ours'))&&ms.every(m=>(c.missing||[]).includes(m)))
+    .sort((a,b)=>SORT==='days'?(b.days||0)-(a.days||0):SORT==='low'?(a.price==null)-(b.price==null)||a.price-b.price:SORT==='high'?(a.price==null)-(b.price==null)||b.price-a.price:SORT==='asks'?(b.asks7||0)-(a.asks7||0)||afn(a)-afn(b):afn(a)-afn(b));
+  const opt=(v,t,n)=>`<label><input type="radio" name="own" value="${v}" ${OWN===v?'checked':''}>${t}<span class="num">${n0(n)}</span></label>`;
+  return `<div class="head"><div><h1>السيارات</h1><p>${n0(all.length)} سيارة بقيمة <span class="num">${n0(lot.value)}</span> ريال</p></div>
+    <div style="display:flex;gap:12px"><button class="btn" id="fbtn" data-act="filter" aria-expanded="${FO}">الفلتر</button><select id="sort" aria-label="الترتيب">${[['code','حسب الكود'],['days','الأقدم عندنا'],['low','الأرخص'],['high','الأغلى'],['asks','الأكثر طلبا']].map(([v,t])=>`<option value="${v}" ${SORT===v?'selected':''}>${t}</option>`).join('')}</select></div></div>
+   <div class="inv"><div class="filters ${FO?'on':''}"><fieldset><legend>لمين</legend>${opt('all','الكل',all.length)}${opt('ours','لنا',lot.ours)}${opt('customer','زبائن',lot.customers)}</fieldset>
+    ${Object.keys(cnt).length?`<fieldset><legend>ناقصها</legend>${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([m,n])=>`<label><input type="checkbox" data-miss="${esc(m)}" ${MISS[m]?'checked':''}>${esc(m)}<span class="num">${n}</span></label>`).join('')}</fieldset>`:''}</div>
+    <div>${list.length?`<div class="cards">${list.map(c=>`<article class="car"><div class="top"><span class="code num">${esc(c.code||'—')}</span>${c.own==='ours'?'<img src="/logo.png" alt="لنا">':''}</div><h3>${esc(c.car)}</h3><div class="pr">${c.price==null?'<span class="neg">بدون سعر</span>':`<span class="num">${n0(c.price)}</span> ريال`}</div>
+      <div class="ft">${c.days!=null?`عندنا من <span class="num">${n0(c.days)}</span> يوم`:''}${c.asks7?`، انسأل عنها <span class="num">${c.asks7}</span> مرة هالأسبوع`:''}${(c.missing||[]).filter(m=>m!=='سعر المعرض').length?`<br>ناقص: ${c.missing.filter(m=>m!=='سعر المعرض').map(esc).join('، ')}`:''}</div></article>`).join('')}</div>`:'<p>ما فيه سيارات بهذا الفلتر.</p>'}</div></div>`;
+}
+
+function chats(){
+  return `<h1>المحادثات</h1><p>آخر العملاء على واتساب الشركة.</p><div class="list big">${(CHATS||[]).map(c=>`<button class="row" data-chat="${esc(c.p)}"><b class="num">${esc(c.p)}</b><span class="t">${c.o?'نحن: ':''}${esc(say(c.t))}</span><span class="a num">${ago(c.at)}</span></button>`).join('')||'<p>ما فيه محادثات.</p>'}</div>`;
+}
+
+function money(){
+  const M=D.money||{}, acc=(M.accounts||[]).filter(a=>Number(a.balance)||a.last), ow=M.owed||[], rc=M.receivables||[], S=D.sales||{}, sp=(S.periods||{})[P]||{};
+  const owBy={}; ow.forEach(o=>{owBy[o.paid_by]=(owBy[o.paid_by]||0)+Number(o.amount||0)});
+  const WHO={ahmed:'أحمد',salim:'سالم',cash:'الكاش'}, sum=a=>a.reduce((s,r)=>s+Number(r||0),0);
+  return `<h1>الفلوس</h1><p>الأرصدة حسب آخر كشف بنك دخل.</p><div class="split"><div>
+   <section><div class="stats">${acc.map(a=>stat(n3(a.balance),'','ريال، '+(/Saving/i.test(a.name)?'حساب التوفير':/Flex|Current/i.test(a.name)?'الحساب الجاري':esc(a.name)),a.last?`<span class="num">${a.last}</span>`:'',a.balance<0)).join('')}</div></section>
+   <section><h2>لنا عند الناس<small class="num">${n3(sum(rc.map(r=>r.owed)))}</small></h2>${rc.map(r=>`<div class="row"><span>${esc(r.name)}</span><b class="num">${n3(r.owed)}</b></div>`).join('')||'<p>ما فيه شي.</p>'}</section>
+   <section><h2>علينا لأحمد وسالم</h2>${Object.entries(owBy).map(([k,v])=>`<div class="row"><span>${WHO[k]||esc(k)}</span><b class="num">${n3(v)}</b></div>`).join('')||'<p>ما فيه شي معلق.</p>'}</section>
+   <section><h2>آخر المصاريف</h2>${(D.expenses||[]).map(e=>`<div class="row"><span>${esc(CAT[e.cat]||e.cat||'')}${e.code?` <span class="num">${esc(e.code)}</span>`:''}</span><span class="t">${esc(e.note||'')}</span><span class="a num hide">${e.d||''}</span><b class="num">${n3(e.amount)}</b></div>`).join('')}</section>
+  </div><div class="panel">${tabs()}<section><h2>المبيعات والربح</h2><div class="stats">${stat(n0(sp.n),'','سيارات انباعت')}${stat(n0(sp.revenue),'','ريال، المبيعات')}${stat(n0(sp.gp),'','ريال، الربح الإجمالي',sp.gp_missing?sp.gp_missing+' بدون تكلفة':'',sp.gp<0)}</div></section>
+   <section><h2>آخر المبيعات</h2>${(S.recent||[]).map(r=>`<div class="row"><span><b class="num">${esc(r.code||'')}</b> <bdi>${esc(r.car)}</bdi></span>${r.gp==null?'<span class="a">تكلفة ناقصة</span>':`<b class="num ${r.gp<0?'neg':''}">${n0(r.gp)}</b>`}</div>`).join('')}<p class="note">الرقم هو الربح من كل سيارة، بالريال.</p></section></div></div>`;
+}
+
+const VIEW={today,cars,chats,money};
 function render(){
   if(!D)return;
-  const w=(D.whatsapp||{})[P]||{}, ck=(D.clicks||{})[P]||{}, sp=((D.sales||{}).periods||{})[P]||{}, lot=D.lot||{};
-  let h=`<div class="periods">${['week','month','year'].map(k=>`<button data-p="${k}" class="${k===P?'on':''}">${PN[k]}</button>`).join('')}</div>`;
-
-  const W=D.waiting||[];
-  let side='';
-  side+= W.length ? `<section class="alert"><h2>عملاء ينتظرون رد <small class="num">${W.length}</small></h2>${W.map(x=>`<div class="wait"><a class="num" href="#" data-chat="${esc(x.phone)}">${esc(x.phone)}</a><span>${esc(x.text)}</span><b>${mins(x.min)}</b></div>`).join('')}</section>`
-             : `<section class="calm">كل العملاء انرد عليهم.</section>`;
-
-  const w5=w.within5_pct;
-  h+=`<div class="cols"><div class="main">`;
-  h+=`<section><h2>واتساب <small>العملاء · ${PN[P]}</small></h2><div class="tiles">
-   ${tile('أول رد (الوسيط)',dur(w.median_sec),'شخص من التطبيق: '+dur(w.human_median_sec),'')}
-   ${tile('انرد خلال 5 دقائق',(w5==null?'—':w5+'%'),'الهدف 100%',w5!=null&&w5<80?'bad':'ok',w5)}
-   ${tile('محادثات',n0(w.turns),'انرد على '+n0(w.answered),'')}
-   ${tile('عملاء',n0(w.people),'جدد: '+n0(w.new_people),'')}
-  </div></section>`;
-
-  h+=`<section><h2>نقرة وحدة، دقيقة وحدة <small>من أول رسالة لين النتيجة · جوناثان يرد خلال ${dur(D.jonathan_median_sec)}</small></h2><div class="tiles">
-   ${Object.keys(KIND).map(k=>{const c=ck[k]; if(!c) return tile(KIND[k],'—','ما فيه مرات '+PN[P],''); const ok=c.median_sec!=null&&c.median_sec<=60;
-     return tile(KIND[k],dur(c.median_sec),`خلال دقيقة: ${c.within60_pct}% · بدون سؤال: ${c.no_question_pct}% · ${c.n} مرة`,ok?'ok':'bad',c.within60_pct)}).join('')}
-  </div>${(D.click_recent||[]).length?`<table style="margin-top:10px"><tr><th>الآخر</th><th>مين</th><th>الوقت</th><th class="hide">رسائل</th><th class="hide">أسئلة</th></tr>${D.click_recent.slice(0,6).map(r=>`<tr><td>${KIND[r.kind]||r.kind} <span class="mut num">${esc(String(r.ref).startsWith('entry')?'':r.ref)}</span></td><td>${esc(r.who||'')}</td><td class="num ${r.sec>60?'neg':''}">${dur(r.sec)}</td><td class="num hide">${r.msgs}</td><td class="num hide">${r.q}</td></tr>`).join('')}</table>`:''}</section>`;
-
-  const afn=c=>{const m=String(c.code||'').match(/^AF(\d+)$/i);return m?+m[1]:1e9};
-  const cars=(lot.cars||[]).slice().sort((a,b)=>afn(a)-afn(b)), shown=showAll?cars:cars.slice(0,12);
-  h+=`<section><h2>السيارات في المعرض <small class="num">${n0(lot.ours)} لنا · ${n0(lot.customers)} زبائن · ${n0(lot.value)} OMR</small></h2>
-   ${lot.missing?`<p class="mut" style="font-size:13px;margin:-4px 0 8px"><span class="neg num">${lot.missing}</span> ناقصها بيانات</p>`:''}
-   <div class="scroll"><table><tr><th>الكود</th><th>السيارة</th><th>أيام</th><th>السعر</th><th class="hide">طلبات 7 أيام</th></tr>
-   ${shown.map(c=>`<tr><td class="c">${esc(c.code||'—')}</td><td>${esc(c.car)}${c.own==='ours'?'<img class="own" src="/logo.png" alt="لنا" title="لنا">':''}${(c.missing||[]).length?'<br>'+c.missing.map(m=>`<span class="chip">${esc(m)}</span>`).join(''):''}</td><td class="num">${n0(c.days)}</td><td class="num">${n0(c.price)}</td><td class="num hide">${c.asks7||''}</td></tr>`).join('')}</table></div>
-   ${cars.length>12?`<button class="more" id="more">${showAll?'أقل':'كل السيارات ('+cars.length+')'}</button>`:''}</section>`;
-
-  const M=D.money||{}, acc=(M.accounts||[]).filter(a=>Number(a.balance)||a.last), ow=M.owed||[], rc=M.receivables||[];
-  const owBy={}; ow.forEach(o=>{owBy[o.paid_by]=(owBy[o.paid_by]||0)+Number(o.amount||0)});
-  const WHO={ahmed:'أحمد',salim:'سالم',cash:'الكاش'};
-  const S=D.sales||{};
-  h+=`<section class="two"><div><h2>الفلوس</h2>
-    ${acc.map(a=>`<div class="row"><span>${/Saving/i.test(a.name)?'حساب التوفير':/Flex|Current/i.test(a.name)?'الحساب الجاري':esc(a.name)} <span class="mut num">${a.last||''}</span></span><b class="num">${n3(a.balance)}</b></div>`).join('')}
-    <div class="row"><span>لأحمد وسالم (معلق)</span><b class="num">${Object.keys(owBy).length?Object.entries(owBy).map(([k,v])=>(WHO[k]||k)+' '+n3(v)).join(' · '):'0'}</b></div>
-    <div class="row"><span>لنا عند الناس <span class="mut num">${rc.length}</span></span><b class="num">${n3(rc.reduce((s,r)=>s+Number(r.owed||0),0))}</b></div>
-    ${rc.slice(0,4).map(r=>`<div class="row mut"><span>${esc(r.name)}</span><span class="num">${n3(r.owed)}</span></div>`).join('')}
-    <p class="mut" style="font-size:12px;margin-top:6px">الأرصدة حسب آخر كشف بنك دخل.</p>
-   </div><div><h2>المبيعات والربح <small>${PN[P]}</small></h2>
-    <div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr))">${tile('سيارات انباعت',n0(sp.n),'','')}${tile('المبيعات',n0(sp.revenue),'OMR','')}${tile('الربح الإجمالي',n0(sp.gp),sp.gp_missing?sp.gp_missing+' بدون تكلفة':'OMR',sp.gp<0?'bad':'')}</div>
-    ${(S.recent||[]).map(r=>`<div class="row"><span><b class="num">${esc(r.code||'')}</b> ${esc(r.car)} <span class="mut num">${r.d}</span></span><span class="num ${r.gp<0?'neg':''}">${r.gp==null?'<span class="mut">تكلفة ناقصة</span>':n0(r.gp)}</span></div>`).join('')}
-   </div></section>`;
-
-  const C=D.customers||[], mx=Math.max(1,...C.map(d=>Math.max(d.msgs,d.new,d.asks)));
-  const bw=100/Math.max(1,C.length);
-  const bars=C.map((d,i)=>{const x=i*bw, H=v=>v/mx*120;return `<rect x="${x+bw*.12}%" y="${130-H(d.msgs)}" width="${bw*.25}%" height="${H(d.msgs)}" fill="var(--fg)"/><rect x="${x+bw*.4}%" y="${130-H(d.new)}" width="${bw*.25}%" height="${H(d.new)}" fill="var(--mut)"/><rect x="${x+bw*.68}%" y="${130-H(d.asks)}" width="${bw*.2}%" height="${H(d.asks)}" fill="var(--soft)"/><text x="${x+bw/2}%" y="146" text-anchor="middle" font-size="10" fill="var(--mut)">${String(d.d).slice(8)}</text>`}).join('');
-  h+=`<section><h2>العملاء <small>آخر 14 يوم</small></h2><svg class="cols" dir="ltr">${bars}</svg>
-   <div class="legend"><span><i style="background:var(--fg)"></i>رسائل</span><span><i style="background:var(--mut)"></i>أرقام جديدة</span><span><i style="background:var(--soft)"></i>مسح QR / كود</span></div>
-   ${(D.top_asked||[]).length?`<div style="margin-top:10px">${D.top_asked.map(t=>`<div class="row"><span><b class="num">${esc(t.code)}</b> ${esc(t.car)}</span><span class="num">${t.asks7}</span></div>`).join('')}</div>`:''}</section>`;
-
-  const CH=CHATS||[];
-  h+=`</div><aside>`+side;
-  if(CH.length) h+=`<section><h2>المحادثات <small>آخر العملاء</small></h2>${CH.slice(0,showChats?60:8).map(c=>`<button class="chat" data-chat="${esc(c.p)}"><span class="p num">${esc(c.p)}</span><span class="t">${c.o?'أنت: ':''}${esc(c.t||'')}</span><span class="a">${ago(c.at)}</span></button>`).join('')}
-   ${CH.length>8?`<button class="more" id="morechats">${showChats?'أقل':'كل المحادثات ('+CH.length+')'}</button>`:''}</section>`;
-
-  h+=`<section><h2>آخر المصاريف</h2>${(D.expenses||[]).map(e=>`<div class="row"><span><span class="mut num">${e.d||''}</span> ${esc(e.cat||'')}${e.code?' · <b class="num">'+esc(e.code)+'</b>':''} <span class="mut">${esc(e.note||'')}</span></span><b class="num">${n3(e.amount)}</b></div>`).join('')}</section>`;
-
-  h+=`</aside></div>`;
-  app.innerHTML=h;
-  app.querySelectorAll('.periods button').forEach(b=>b.onclick=()=>{P=b.dataset.p;localStorage.setItem('p',P);render()});
-  const mo=$('#more'); if(mo) mo.onclick=()=>{showAll=!showAll;render()};
-  const mc=$('#morechats'); if(mc) mc.onclick=()=>{showChats=!showChats;render()};
-  app.querySelectorAll('[data-chat]').forEach(e=>e.onclick=ev=>{ev.preventDefault();openChat(e.dataset.chat)});
+  const wn=(D.waiting||[]).length, nv=Object.entries(TABS).map(([k,t])=>`<button data-t="${k}" class="${k===T?'on':''}" ${k===T?'aria-current="page"':''}>${t}${k==='today'&&wn?`<i class="num">${wn}</i>`:''}</button>`).join('');
+  const h=VIEW[T](); if(h+nv===last) return; last=h+nv;
+  const f=document.activeElement, fk=f&&(f.id?'#'+f.id:f.dataset&&f.dataset.t?`[data-t="${f.dataset.t}"]`:'');
+  $('#nav').innerHTML=nv; app.innerHTML=h;
+  if(fk){const e=$(fk); if(e) e.focus({preventScroll:true})}
 }
+function go(t){T=t; history.replaceState(null,'','#'+t); render(); scrollTo(0,0)}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-t],[data-p],[data-act],[data-chat]'); if(!b) return; const d=b.dataset;
+  if(d.t){tap('tab:'+d.t);go(d.t)}
+  else if(d.p){P=d.p;try{localStorage.setItem('p',P)}catch(x){}tap('period:'+P);render()}
+  else if(d.act==='wait'){allWait=!allWait;tap('waiting:all');render()}
+  else if(d.act==='filter'){FO=!FO;tap('filter');render()}
+  else if(d.chat){tap('chat:'+d.chat);openChat(d.chat)}
+});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.name==='own'){OWN=t.value;tap('own:'+OWN);render()}
+  else if(t.dataset.miss){MISS[t.dataset.miss]=t.checked;tap('missing:'+t.dataset.miss);render()}
+  else if(t.id==='sort'){SORT=t.value;tap('sort:'+SORT);render()}});
 
 function tick(){
   const s=$('#sync'); if(!D||!lastOk) return;
   const age=Math.round((Date.now()-lastOk)/1000);
   s.className='sync'+(age>90?' stale':'');
-  s.innerHTML=`<i></i>Synced ${age<5?'now':age+'s ago'} · last message ${ago((D.sync||{}).chat)}`;
+  s.innerHTML=`<i></i>Synced ${age<12?'now':age+'s ago'}`;
 }
 
 async function load(){
@@ -248,7 +295,8 @@ async function loadChat(first){
     if(box.dataset.h!==h){box.dataset.h=h; box.innerHTML=h||'<p class="mut">ما فيه رسائل.</p>'; if(first||atEnd) box.scrollTop=box.scrollHeight;}
   }catch(e){}
 }
-$('#sh-x').onclick=()=>{openP=null;$('#sheet').classList.remove('on');document.body.style.overflow='';$('#msgs').dataset.h=''};
+const shut=()=>{if(!openP)return;tap('chat:close');openP=null;$('#sheet').classList.remove('on');document.body.style.overflow='';$('#msgs').dataset.h=''};
+$('#sh-x').onclick=shut; document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()}); $('#sh-wa').onclick=()=>tap('whatsapp');
 // the page updates itself: data every 10 s, at once when the tab comes back, and a new version of the page reloads by itself
 async function checkVersion(){try{const r=await fetch('/',{cache:'no-store'}); if(r.ok){const t=await r.text(); const m=t.match(/data-v="([0-9a-f]+)"/), mine=document.documentElement.getAttribute('data-v'); if(m&&mine&&m[1]!==mine) location.reload();}}catch(e){}}
 const all=()=>{load();loadChats();loadChat(false)};
